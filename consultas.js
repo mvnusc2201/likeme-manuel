@@ -20,4 +20,29 @@ const addPost = async (titulo, img, descripcion, likes) => {
   console.log('Post agregado con éxito');
 };
 
-module.exports = { getPosts, addPost };
+const updateLikes = async (id) => {
+  try {
+    const consulta = "UPDATE posts SET likes = likes + 1 WHERE id = $1 RETURNING *";
+    const values = [id];
+    const { rows } = await pool.query(consulta, values);
+    return rows[0];
+  } catch (error) {
+    console.error("Error en updateLikes:", error);
+    throw error;
+  }
+};
+
+const deletePost = async (id) => {
+  try {
+    const consulta = "DELETE FROM posts WHERE id = $1 RETURNING *";
+    const values = [id];
+    const { rows } = await pool.query(consulta, values);
+    return rows[0];
+  } catch (error) {
+    console.error("Error en deletePost:", error);
+    throw error;
+  }
+};
+
+module.exports = { getPosts, addPost, updateLikes, deletePost };
+
